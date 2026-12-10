@@ -1,0 +1,23 @@
+[tool.poetry]
+# Ocean uses this name as the integration *type* (must match integration.type in Helm).
+name = "oracle-oci"
+version = "0.1.0"
+description = "Oracle Cloud Infrastructure (OCI) integration for Port Ocean"
+authors = ["Platform Engineering"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.12"
+port_ocean = { version = "^0.66.6", extras = ["cli"] }
+oci = "^2.194.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

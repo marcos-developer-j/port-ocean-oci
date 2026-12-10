@@ -1,0 +1,140 @@
+{
+  "title": "Oracle Cloud Infrastructure",
+  "description": "Oracle Cloud Infrastructure (OCI) integration for Port Ocean",
+  "icon": "Cloud",
+  "features": [
+    {
+      "type": "exporter",
+      "section": "Cloud Providers",
+      "resources": [
+        { "kind": "region" },
+        { "kind": "compartment" },
+        { "kind": "compute-instance" },
+        { "kind": "oke-cluster" },
+        { "kind": "oke-node-pool" },
+        { "kind": "oke-virtual-node-pool" },
+        { "kind": "container-instance" },
+        { "kind": "container-repository" },
+        { "kind": "functions-application" },
+        { "kind": "function" },
+        { "kind": "vcn" },
+        { "kind": "subnet" },
+        { "kind": "load-balancer" },
+        { "kind": "network-load-balancer" },
+        { "kind": "bucket" },
+        { "kind": "block-volume" },
+        { "kind": "autonomous-database" },
+        { "kind": "db-system" },
+        { "kind": "mysql-db-system" }
+      ]
+    }
+  ],
+  "configurations": [
+    {
+      "name": "tenancyOcid",
+      "type": "string",
+      "required": true,
+      "description": "OCID of the OCI tenancy (ocid1.tenancy.oc1..xxxx)."
+    },
+    {
+      "name": "homeRegion",
+      "type": "string",
+      "required": true,
+      "description": "Tenancy home region identifier, e.g. us-ashburn-1. Used for Identity and as the bootstrap region."
+    },
+    {
+      "name": "authMethod",
+      "type": "string",
+      "required": false,
+      "default": "workload_identity_federation",
+      "description": "workload_identity_federation (GKE/Kubernetes -> OCI token exchange), api_key, or instance_principal."
+    },
+    {
+      "name": "regions",
+      "type": "array",
+      "required": false,
+      "description": "Regions to scan. Empty = every READY region the tenancy is subscribed to."
+    },
+    {
+      "name": "compartmentIds",
+      "type": "array",
+      "required": false,
+      "description": "Root compartments to scan. Empty = the whole tenancy."
+    },
+    {
+      "name": "includeSubcompartments",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Also scan every descendant of compartmentIds."
+    },
+    {
+      "name": "excludeCompartmentIds",
+      "type": "array",
+      "required": false,
+      "description": "Compartments (and their subtrees) to skip."
+    },
+    {
+      "name": "maxConcurrency",
+      "type": "integer",
+      "required": false,
+      "default": 10,
+      "description": "Maximum concurrent OCI API calls."
+    },
+    {
+      "name": "domainUrl",
+      "type": "url",
+      "required": false,
+      "description": "[workload_identity_federation] OCI IAM Identity Domain URL, e.g. https://idcs-xxxx.identity.oraclecloud.com"
+    },
+    {
+      "name": "clientId",
+      "type": "string",
+      "required": false,
+      "description": "[workload_identity_federation] Client ID of the Identity Domain confidential application used for token exchange."
+    },
+    {
+      "name": "clientSecret",
+      "type": "string",
+      "required": false,
+      "sensitive": true,
+      "description": "[workload_identity_federation] Client secret of that confidential application."
+    },
+    {
+      "name": "tokenFilePath",
+      "type": "string",
+      "required": false,
+      "default": "/var/run/secrets/oci/token",
+      "description": "[workload_identity_federation] Path of the projected Kubernetes ServiceAccount token."
+    },
+    {
+      "name": "userOcid",
+      "type": "string",
+      "required": false,
+      "description": "[api_key] OCID of the OCI user owning the API key."
+    },
+    {
+      "name": "fingerprint",
+      "type": "string",
+      "required": false,
+      "description": "[api_key] Fingerprint of the API public key."
+    },
+    {
+      "name": "privateKey",
+      "type": "string",
+      "required": false,
+      "sensitive": true,
+      "description": "[api_key] PEM content of the API private key."
+    },
+    {
+      "name": "privateKeyPassphrase",
+      "type": "string",
+      "required": false,
+      "sensitive": true,
+      "description": "[api_key] Passphrase of the private key, if any."
+    }
+  ],
+  "saas": {
+    "enabled": false
+  }
+}

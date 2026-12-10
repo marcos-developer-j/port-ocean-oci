@@ -1,0 +1,8 @@
+*
+!.port/
+!oci_integration/
+!integration.py
+!main.py
+!pyproject.toml
+!poetry.lock
+**/__pycache__

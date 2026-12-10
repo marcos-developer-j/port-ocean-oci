@@ -1,0 +1,1419 @@
+[
+  {
+    "identifier": "ociRegion",
+    "title": "OCI Region",
+    "icon": "Cloud",
+    "schema": {
+      "properties": {
+        "key": {
+          "type": "string",
+          "title": "Region Key"
+        },
+        "status": {
+          "type": "string",
+          "title": "Status",
+          "enum": [
+            "READY",
+            "IN_PROGRESS",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "READY": "green",
+            "IN_PROGRESS": "orange",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "isHomeRegion": {
+          "type": "boolean",
+          "title": "Home Region"
+        }
+      },
+      "required": []
+    },
+    "relations": {}
+  },
+  {
+    "identifier": "ociCompartment",
+    "title": "OCI Compartment",
+    "icon": "Cloud",
+    "schema": {
+      "properties": {
+        "description": {
+          "type": "string",
+          "title": "Description"
+        },
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "CREATING",
+            "ACTIVE",
+            "INACTIVE",
+            "DELETING",
+            "DELETED",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "CREATING": "blue",
+            "ACTIVE": "green",
+            "INACTIVE": "lightGray",
+            "DELETING": "orange",
+            "DELETED": "red",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "isRoot": {
+          "type": "boolean",
+          "title": "Is Tenancy Root"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "parent": {
+        "title": "Parent Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociComputeInstance",
+    "title": "OCI Compute Instance",
+    "icon": "Server",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "MOVING",
+            "PROVISIONING",
+            "RUNNING",
+            "STARTING",
+            "STOPPING",
+            "STOPPED",
+            "CREATING_IMAGE",
+            "TERMINATING",
+            "TERMINATED",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "MOVING": "blue",
+            "PROVISIONING": "blue",
+            "RUNNING": "green",
+            "STARTING": "blue",
+            "STOPPING": "orange",
+            "STOPPED": "lightGray",
+            "CREATING_IMAGE": "blue",
+            "TERMINATING": "orange",
+            "TERMINATED": "red",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "shape": {
+          "type": "string",
+          "title": "Shape"
+        },
+        "ocpus": {
+          "type": "number",
+          "title": "OCPUs"
+        },
+        "memoryInGBs": {
+          "type": "number",
+          "title": "Memory (GB)"
+        },
+        "availabilityDomain": {
+          "type": "string",
+          "title": "Availability Domain"
+        },
+        "faultDomain": {
+          "type": "string",
+          "title": "Fault Domain"
+        },
+        "imageId": {
+          "type": "string",
+          "title": "Image OCID"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociOkeCluster",
+    "title": "OCI OKE Cluster",
+    "icon": "Cluster",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "CREATING",
+            "ACTIVE",
+            "FAILED",
+            "DELETING",
+            "DELETED",
+            "UPDATING",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "CREATING": "blue",
+            "ACTIVE": "green",
+            "FAILED": "red",
+            "DELETING": "orange",
+            "DELETED": "lightGray",
+            "UPDATING": "blue",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "kubernetesVersion": {
+          "type": "string",
+          "title": "Kubernetes Version"
+        },
+        "availableUpgrades": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Available Upgrades"
+        },
+        "clusterType": {
+          "type": "string",
+          "title": "Cluster Type",
+          "enum": [
+            "BASIC_CLUSTER",
+            "ENHANCED_CLUSTER",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "publicEndpoint": {
+          "type": "string",
+          "title": "Public API Endpoint"
+        },
+        "privateEndpoint": {
+          "type": "string",
+          "title": "Private API Endpoint"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      },
+      "vcn": {
+        "title": "VCN",
+        "target": "ociVcn",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociOkeNodePool",
+    "title": "OCI OKE Node Pool",
+    "icon": "Cluster",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "DELETED",
+            "CREATING",
+            "ACTIVE",
+            "UPDATING",
+            "DELETING",
+            "FAILED",
+            "INACTIVE",
+            "NEEDS_ATTENTION",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "DELETED": "lightGray",
+            "CREATING": "blue",
+            "ACTIVE": "green",
+            "UPDATING": "blue",
+            "DELETING": "orange",
+            "FAILED": "red",
+            "INACTIVE": "lightGray",
+            "NEEDS_ATTENTION": "orange",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "kubernetesVersion": {
+          "type": "string",
+          "title": "Kubernetes Version"
+        },
+        "nodeShape": {
+          "type": "string",
+          "title": "Node Shape"
+        },
+        "ocpus": {
+          "type": "number",
+          "title": "OCPUs per Node"
+        },
+        "memoryInGBs": {
+          "type": "number",
+          "title": "Memory per Node (GB)"
+        },
+        "size": {
+          "type": "number",
+          "title": "Desired Nodes"
+        },
+        "nodeImageName": {
+          "type": "string",
+          "title": "Node Image"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "cluster": {
+        "title": "OKE Cluster",
+        "target": "ociOkeCluster",
+        "required": false,
+        "many": false
+      },
+      "nodes": {
+        "title": "Worker Nodes",
+        "target": "ociComputeInstance",
+        "required": false,
+        "many": true
+      },
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociOkeVirtualNodePool",
+    "title": "OCI OKE Virtual Node Pool",
+    "icon": "Cluster",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "CREATING",
+            "ACTIVE",
+            "UPDATING",
+            "DELETING",
+            "DELETED",
+            "FAILED",
+            "NEEDS_ATTENTION",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "CREATING": "blue",
+            "ACTIVE": "green",
+            "UPDATING": "blue",
+            "DELETING": "orange",
+            "DELETED": "lightGray",
+            "FAILED": "red",
+            "NEEDS_ATTENTION": "orange",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "kubernetesVersion": {
+          "type": "string",
+          "title": "Kubernetes Version"
+        },
+        "size": {
+          "type": "number",
+          "title": "Virtual Nodes"
+        },
+        "podShape": {
+          "type": "string",
+          "title": "Pod Shape"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "cluster": {
+        "title": "OKE Cluster",
+        "target": "ociOkeCluster",
+        "required": false,
+        "many": false
+      },
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociContainerInstance",
+    "title": "OCI Container Instance",
+    "icon": "Docker",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State"
+        },
+        "shape": {
+          "type": "string",
+          "title": "Shape"
+        },
+        "ocpus": {
+          "type": "number",
+          "title": "OCPUs"
+        },
+        "memoryInGBs": {
+          "type": "number",
+          "title": "Memory (GB)"
+        },
+        "containerCount": {
+          "type": "number",
+          "title": "Containers"
+        },
+        "availabilityDomain": {
+          "type": "string",
+          "title": "Availability Domain"
+        },
+        "restartPolicy": {
+          "type": "string",
+          "title": "Restart Policy"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociContainerRepository",
+    "title": "OCI Container Repository",
+    "icon": "Docker",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "title": "Public"
+        },
+        "imageCount": {
+          "type": "number",
+          "title": "Images"
+        },
+        "layersSizeInBytes": {
+          "type": "number",
+          "title": "Layers Size (bytes)"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociFunctionsApplication",
+    "title": "OCI Functions Application",
+    "icon": "Lambda",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State"
+        },
+        "shape": {
+          "type": "string",
+          "title": "Shape"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      },
+      "subnets": {
+        "title": "Subnets",
+        "target": "ociSubnet",
+        "required": false,
+        "many": true
+      }
+    }
+  },
+  {
+    "identifier": "ociFunction",
+    "title": "OCI Function",
+    "icon": "Lambda",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "CREATING",
+            "ACTIVE",
+            "INACTIVE",
+            "UPDATING",
+            "DELETING",
+            "DELETED",
+            "FAILED",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "CREATING": "blue",
+            "ACTIVE": "green",
+            "INACTIVE": "lightGray",
+            "UPDATING": "blue",
+            "DELETING": "orange",
+            "DELETED": "lightGray",
+            "FAILED": "red",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "image": {
+          "type": "string",
+          "title": "Image"
+        },
+        "memoryInMBs": {
+          "type": "number",
+          "title": "Memory (MB)"
+        },
+        "timeoutInSeconds": {
+          "type": "number",
+          "title": "Timeout (s)"
+        },
+        "invokeEndpoint": {
+          "type": "string",
+          "title": "Invoke Endpoint"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "application": {
+        "title": "Application",
+        "target": "ociFunctionsApplication",
+        "required": false,
+        "many": false
+      },
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociVcn",
+    "title": "OCI VCN",
+    "icon": "Network",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "PROVISIONING",
+            "AVAILABLE",
+            "TERMINATING",
+            "TERMINATED",
+            "UPDATING",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "PROVISIONING": "blue",
+            "AVAILABLE": "green",
+            "TERMINATING": "orange",
+            "TERMINATED": "red",
+            "UPDATING": "blue",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "cidrBlocks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "CIDR Blocks"
+        },
+        "dnsLabel": {
+          "type": "string",
+          "title": "DNS Label"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociSubnet",
+    "title": "OCI Subnet",
+    "icon": "Network",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "PROVISIONING",
+            "AVAILABLE",
+            "TERMINATING",
+            "TERMINATED",
+            "UPDATING",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "PROVISIONING": "blue",
+            "AVAILABLE": "green",
+            "TERMINATING": "orange",
+            "TERMINATED": "red",
+            "UPDATING": "blue",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "cidrBlock": {
+          "type": "string",
+          "title": "CIDR Block"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "title": "Public (allows public IPs)"
+        },
+        "availabilityDomain": {
+          "type": "string",
+          "title": "Availability Domain (empty = regional)"
+        },
+        "dnsLabel": {
+          "type": "string",
+          "title": "DNS Label"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "vcn": {
+        "title": "VCN",
+        "target": "ociVcn",
+        "required": false,
+        "many": false
+      },
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociLoadBalancer",
+    "title": "OCI Load Balancer",
+    "icon": "Network",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "CREATING",
+            "FAILED",
+            "ACTIVE",
+            "DELETING",
+            "DELETED",
+            "UNKNOWN_ENUM_VALUE",
+            "UPDATING"
+          ],
+          "enumColors": {
+            "CREATING": "blue",
+            "FAILED": "red",
+            "ACTIVE": "green",
+            "DELETING": "orange",
+            "DELETED": "lightGray",
+            "UNKNOWN_ENUM_VALUE": "lightGray",
+            "UPDATING": "blue"
+          }
+        },
+        "type": {
+          "type": "string",
+          "title": "Type",
+          "enum": [
+            "LOAD_BALANCER",
+            "NETWORK_LOAD_BALANCER"
+          ]
+        },
+        "shape": {
+          "type": "string",
+          "title": "Shape"
+        },
+        "isPrivate": {
+          "type": "boolean",
+          "title": "Private"
+        },
+        "ipAddresses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "IP Addresses"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "subnets": {
+        "title": "Subnets",
+        "target": "ociSubnet",
+        "required": false,
+        "many": true
+      },
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociBucket",
+    "title": "OCI Object Storage Bucket",
+    "icon": "Bucket",
+    "schema": {
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "title": "Namespace"
+        },
+        "publicAccessType": {
+          "type": "string",
+          "title": "Public Access",
+          "enum": [
+            "NoPublicAccess",
+            "ObjectRead",
+            "ObjectReadWithoutList",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "NoPublicAccess": "green",
+            "ObjectRead": "red",
+            "ObjectReadWithoutList": "orange",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "storageTier": {
+          "type": "string",
+          "title": "Storage Tier",
+          "enum": [
+            "Standard",
+            "Archive",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "versioning": {
+          "type": "string",
+          "title": "Versioning"
+        },
+        "kmsKeyId": {
+          "type": "string",
+          "title": "KMS Key OCID"
+        },
+        "autoTiering": {
+          "type": "string",
+          "title": "Auto Tiering"
+        },
+        "createdBy": {
+          "type": "string",
+          "title": "Created By"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociBlockVolume",
+    "title": "OCI Block Volume",
+    "icon": "Storage",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State",
+          "enum": [
+            "PROVISIONING",
+            "RESTORING",
+            "AVAILABLE",
+            "TERMINATING",
+            "TERMINATED",
+            "FAULTY",
+            "UNKNOWN_ENUM_VALUE"
+          ],
+          "enumColors": {
+            "PROVISIONING": "blue",
+            "RESTORING": "blue",
+            "AVAILABLE": "green",
+            "TERMINATING": "orange",
+            "TERMINATED": "lightGray",
+            "FAULTY": "red",
+            "UNKNOWN_ENUM_VALUE": "lightGray"
+          }
+        },
+        "sizeInGBs": {
+          "type": "number",
+          "title": "Size (GB)"
+        },
+        "vpusPerGB": {
+          "type": "number",
+          "title": "VPUs per GB"
+        },
+        "availabilityDomain": {
+          "type": "string",
+          "title": "Availability Domain"
+        },
+        "isHydrated": {
+          "type": "boolean",
+          "title": "Hydrated"
+        },
+        "kmsKeyId": {
+          "type": "string",
+          "title": "KMS Key OCID"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociAutonomousDatabase",
+    "title": "OCI Autonomous Database",
+    "icon": "Database",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State"
+        },
+        "dbName": {
+          "type": "string",
+          "title": "DB Name"
+        },
+        "dbWorkload": {
+          "type": "string",
+          "title": "Workload"
+        },
+        "dbVersion": {
+          "type": "string",
+          "title": "DB Version"
+        },
+        "computeModel": {
+          "type": "string",
+          "title": "Compute Model"
+        },
+        "computeCount": {
+          "type": "number",
+          "title": "Compute Count"
+        },
+        "dataStorageSizeInTBs": {
+          "type": "number",
+          "title": "Storage (TB)"
+        },
+        "isFreeTier": {
+          "type": "boolean",
+          "title": "Free Tier"
+        },
+        "isDedicated": {
+          "type": "boolean",
+          "title": "Dedicated Infrastructure"
+        },
+        "licenseModel": {
+          "type": "string",
+          "title": "License Model"
+        },
+        "privateEndpoint": {
+          "type": "string",
+          "title": "Private Endpoint"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "subnet": {
+        "title": "Subnet",
+        "target": "ociSubnet",
+        "required": false,
+        "many": false
+      },
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociDbSystem",
+    "title": "OCI Base Database System",
+    "icon": "Database",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State"
+        },
+        "shape": {
+          "type": "string",
+          "title": "Shape"
+        },
+        "databaseEdition": {
+          "type": "string",
+          "title": "Edition"
+        },
+        "version": {
+          "type": "string",
+          "title": "Version"
+        },
+        "cpuCoreCount": {
+          "type": "number",
+          "title": "CPU Cores"
+        },
+        "nodeCount": {
+          "type": "number",
+          "title": "Nodes"
+        },
+        "dataStorageSizeInGBs": {
+          "type": "number",
+          "title": "Storage (GB)"
+        },
+        "licenseModel": {
+          "type": "string",
+          "title": "License Model"
+        },
+        "hostname": {
+          "type": "string",
+          "title": "Hostname"
+        },
+        "availabilityDomain": {
+          "type": "string",
+          "title": "Availability Domain"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "subnet": {
+        "title": "Subnet",
+        "target": "ociSubnet",
+        "required": false,
+        "many": false
+      },
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  },
+  {
+    "identifier": "ociMysqlDbSystem",
+    "title": "OCI MySQL HeatWave DB System",
+    "icon": "MySQL",
+    "schema": {
+      "properties": {
+        "lifecycleState": {
+          "type": "string",
+          "title": "Lifecycle State"
+        },
+        "shapeName": {
+          "type": "string",
+          "title": "Shape"
+        },
+        "mysqlVersion": {
+          "type": "string",
+          "title": "MySQL Version"
+        },
+        "isHighlyAvailable": {
+          "type": "boolean",
+          "title": "High Availability"
+        },
+        "isHeatWaveClusterAttached": {
+          "type": "boolean",
+          "title": "HeatWave Cluster"
+        },
+        "availabilityDomain": {
+          "type": "string",
+          "title": "Availability Domain"
+        },
+        "timeCreated": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created"
+        },
+        "freeformTags": {
+          "type": "object",
+          "title": "Freeform Tags"
+        },
+        "definedTags": {
+          "type": "object",
+          "title": "Defined Tags"
+        },
+        "link": {
+          "type": "string",
+          "format": "url",
+          "title": "OCI Console"
+        }
+      },
+      "required": []
+    },
+    "relations": {
+      "compartment": {
+        "title": "Compartment",
+        "target": "ociCompartment",
+        "required": false,
+        "many": false
+      },
+      "region": {
+        "title": "Region",
+        "target": "ociRegion",
+        "required": false,
+        "many": false
+      }
+    }
+  }
+]

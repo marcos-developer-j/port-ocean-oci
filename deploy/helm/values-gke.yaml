@@ -1,0 +1,94 @@
+# Helm values for the port-labs/port-ocean chart, running the OCI integration on GKE.
+#
+#   helm repo add port-labs https://port-labs.github.io/helm-charts && helm repo update
+#   helm upgrade --install oracle-oci port-labs/port-ocean \
+#     --namespace port-ocean --create-namespace \
+#     -f deploy/helm/values-gke.yaml
+#
+# Everything marked <CHANGE_ME> must be filled in.
+
+port:
+  # EU: https://api.getport.io   |   US: https://api.us.getport.io
+  baseUrl: https://api.getport.io
+
+# Port credentials and the OCI client secret come from an existing Secret (see README):
+#   OCEAN__PORT__CLIENT_ID, OCEAN__PORT__CLIENT_SECRET, OCEAN__INTEGRATION__CONFIG__CLIENT_SECRET
+secret:
+  create: false
+  name: ocean-oracle-oci-secrets
+
+initializePortResources: true
+# Minutes between full resyncs (Deployment workload).
+scheduledResyncInterval: 120
+
+imageRegistry: "<CHANGE_ME: e.g. us-docker.pkg.dev/my-gcp-project/platform>"
+image: "port-ocean-oracle-oci:0.1.0"
+imagePullPolicy: IfNotPresent
+
+integration:
+  identifier: oracle-oci
+  # Must equal `name` in pyproject.toml.
+  type: oracle-oci
+  eventListener:
+    # Polls Port for mapping changes; periodic resyncs come from scheduledResyncInterval.
+    type: POLLING
+  config:
+    tenancyOcid: "<CHANGE_ME: ocid1.tenancy.oc1..xxxx>"
+    homeRegion: "<CHANGE_ME: e.g. us-ashburn-1>"
+    authMethod: workload_identity_federation
+    domainUrl: "<CHANGE_ME: https://idcs-xxxx.identity.oraclecloud.com>"
+    clientId: "<CHANGE_ME: confidential app client id>"
+    tokenFilePath: /var/run/secrets/oci/token
+    # Empty = every subscribed region / the whole tenancy.
+    regions: []
+    compartmentIds: []
+    excludeCompartmentIds: []
+    includeSubcompartments: true
+    maxConcurrency: 10
+
+# The KSA name is part of the OCI trust rule: sub == system:serviceaccount:<namespace>:<name>
+podServiceAccount:
+  create: true
+  name: ocean-oracle-oci-sa
+
+# Short-lived, auto-rotated ServiceAccount token presented to OCI IAM.
+# A dedicated audience keeps it useless against the Kubernetes API.
+extraVolumes:
+  - name: oci-federation-token
+    projected:
+      sources:
+        - serviceAccountToken:
+            path: token
+            audience: oci-workload-identity-federation
+            expirationSeconds: 3600
+  - name: tmp
+    emptyDir: {}
+
+extraVolumeMounts:
+  - name: oci-federation-token
+    mountPath: /var/run/secrets/oci
+    readOnly: true
+  - name: tmp
+    mountPath: /tmp
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi

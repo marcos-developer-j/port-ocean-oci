@@ -1,0 +1,461 @@
+# Default mapping installed with the integration (editable later in Port: Data sources -> OCI).
+# Raw items are the OCI SDK models as snake_case JSON, plus:
+#   .__region  region the item was read from      .__link    OCI Console URL
+#   .__kind    integration kind                    .__isRoot  (compartments) tenancy root
+deleteDependentEntities: true
+createMissingRelatedEntities: true
+resources:
+  # ------------------------------------------------------------------ foundation
+  - kind: region
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .region_name
+          title: .region_name
+          blueprint: '"ociRegion"'
+          properties:
+            key: .region_key
+            status: .status
+            isHomeRegion: .is_home_region
+
+  - kind: compartment
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .name
+          blueprint: '"ociCompartment"'
+          properties:
+            description: .description
+            lifecycleState: .lifecycle_state
+            isRoot: .__isRoot
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            parent: .compartment_id
+
+  # ------------------------------------------------------------------ compute & containers
+  - kind: compute-instance
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociComputeInstance"'
+          properties:
+            lifecycleState: .lifecycle_state
+            shape: .shape
+            ocpus: .shape_config.ocpus
+            memoryInGBs: .shape_config.memory_in_gbs
+            availabilityDomain: .availability_domain
+            faultDomain: .fault_domain
+            imageId: .image_id
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: oke-cluster
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .name
+          blueprint: '"ociOkeCluster"'
+          properties:
+            lifecycleState: .lifecycle_state
+            kubernetesVersion: .kubernetes_version
+            availableUpgrades: .available_kubernetes_upgrades
+            clusterType: .type
+            publicEndpoint: .endpoints.public_endpoint
+            privateEndpoint: .endpoints.private_endpoint
+            timeCreated: .metadata.time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            compartment: .compartment_id
+            region: .__region
+            vcn: .vcn_id
+
+  - kind: oke-node-pool
+    selector:
+      query: 'true'
+      includeNodes: true
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .name
+          blueprint: '"ociOkeNodePool"'
+          properties:
+            lifecycleState: .lifecycle_state
+            kubernetesVersion: .kubernetes_version
+            nodeShape: .node_shape
+            ocpus: .node_shape_config.ocpus
+            memoryInGBs: .node_shape_config.memory_in_gbs
+            size: .node_config_details.size
+            nodeImageName: .node_image_name
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            cluster: .cluster_id
+            nodes: '[.nodes[]?.id]'
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: oke-virtual-node-pool
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociOkeVirtualNodePool"'
+          properties:
+            lifecycleState: .lifecycle_state
+            kubernetesVersion: .kubernetes_version
+            size: .size
+            podShape: .pod_configuration.shape
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            cluster: .cluster_id
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: container-instance
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociContainerInstance"'
+          properties:
+            lifecycleState: .lifecycle_state
+            shape: .shape
+            ocpus: .shape_config.ocpus
+            memoryInGBs: .shape_config.memory_in_gbs
+            containerCount: .container_count
+            availabilityDomain: .availability_domain
+            restartPolicy: .container_restart_policy
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: container-repository
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociContainerRepository"'
+          properties:
+            lifecycleState: .lifecycle_state
+            isPublic: .is_public
+            imageCount: .image_count
+            layersSizeInBytes: .layers_size_in_bytes
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: functions-application
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociFunctionsApplication"'
+          properties:
+            lifecycleState: .lifecycle_state
+            shape: .shape
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            compartment: .compartment_id
+            region: .__region
+            subnets: '.subnet_ids // []'
+
+  - kind: function
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociFunction"'
+          properties:
+            lifecycleState: .lifecycle_state
+            image: .source_details.image
+            memoryInMBs: .memory_in_mbs
+            timeoutInSeconds: .timeout_in_seconds
+            invokeEndpoint: .invoke_endpoint
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            application: .application_id
+            compartment: .compartment_id
+            region: .__region
+
+  # ------------------------------------------------------------------ networking
+  - kind: vcn
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociVcn"'
+          properties:
+            lifecycleState: .lifecycle_state
+            cidrBlocks: .cidr_blocks
+            dnsLabel: .dns_label
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: subnet
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociSubnet"'
+          properties:
+            lifecycleState: .lifecycle_state
+            cidrBlock: .cidr_block
+            isPublic: '.prohibit_public_ip_on_vnic | not'
+            availabilityDomain: .availability_domain
+            dnsLabel: .dns_label
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            vcn: .vcn_id
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: load-balancer
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociLoadBalancer"'
+          properties:
+            lifecycleState: .lifecycle_state
+            type: '"LOAD_BALANCER"'
+            shape: .shape_name
+            isPrivate: .is_private
+            ipAddresses: '[.ip_addresses[]?.ip_address]'
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            subnets: '.subnet_ids // []'
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: network-load-balancer
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociLoadBalancer"'
+          properties:
+            lifecycleState: .lifecycle_state
+            type: '"NETWORK_LOAD_BALANCER"'
+            isPrivate: .is_private
+            ipAddresses: '[.ip_addresses[]?.ip_address]'
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            subnets: '[.subnet_id | select(. != null)]'
+            compartment: .compartment_id
+            region: .__region
+
+  # ------------------------------------------------------------------ storage
+  - kind: bucket
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .name
+          blueprint: '"ociBucket"'
+          properties:
+            namespace: .namespace
+            publicAccessType: .public_access_type
+            storageTier: .storage_tier
+            versioning: .versioning
+            kmsKeyId: .kms_key_id
+            autoTiering: .auto_tiering
+            createdBy: .created_by
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: block-volume
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociBlockVolume"'
+          properties:
+            lifecycleState: .lifecycle_state
+            sizeInGBs: .size_in_gbs
+            vpusPerGB: .vpus_per_gb
+            availabilityDomain: .availability_domain
+            isHydrated: .is_hydrated
+            kmsKeyId: .kms_key_id
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            compartment: .compartment_id
+            region: .__region
+
+  # ------------------------------------------------------------------ databases
+  - kind: autonomous-database
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociAutonomousDatabase"'
+          properties:
+            lifecycleState: .lifecycle_state
+            dbName: .db_name
+            dbWorkload: .db_workload
+            dbVersion: .db_version
+            computeModel: .compute_model
+            computeCount: .compute_count
+            dataStorageSizeInTBs: .data_storage_size_in_tbs
+            isFreeTier: .is_free_tier
+            isDedicated: .is_dedicated
+            licenseModel: .license_model
+            privateEndpoint: .private_endpoint
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            subnet: .subnet_id
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: db-system
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociDbSystem"'
+          properties:
+            lifecycleState: .lifecycle_state
+            shape: .shape
+            databaseEdition: .database_edition
+            version: .version
+            cpuCoreCount: .cpu_core_count
+            nodeCount: .node_count
+            dataStorageSizeInGBs: .data_storage_size_in_gbs
+            licenseModel: .license_model
+            hostname: .hostname
+            availabilityDomain: .availability_domain
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            subnet: .subnet_id
+            compartment: .compartment_id
+            region: .__region
+
+  - kind: mysql-db-system
+    selector:
+      query: 'true'
+    port:
+      entity:
+        mappings:
+          identifier: .id
+          title: .display_name
+          blueprint: '"ociMysqlDbSystem"'
+          properties:
+            lifecycleState: .lifecycle_state
+            shapeName: .shape_name
+            mysqlVersion: .mysql_version
+            isHighlyAvailable: .is_highly_available
+            isHeatWaveClusterAttached: .is_heat_wave_cluster_attached
+            availabilityDomain: .availability_domain
+            timeCreated: .time_created
+            freeformTags: .freeform_tags
+            definedTags: .defined_tags
+            link: .__link
+          relations:
+            compartment: .compartment_id
+            region: .__region
